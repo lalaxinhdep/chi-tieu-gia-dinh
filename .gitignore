@@ -6,6 +6,7 @@ New folder/
 *.xls
 *.xlsm
 *.csv
+*.zip
 
 # File backup mã hóa xuất từ app
 *.ctgd

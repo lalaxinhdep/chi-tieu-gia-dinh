@@ -4,6 +4,7 @@ import * as store from './store.js';
 import { initLoans, bindLoanEvents, renderLoans, loansOverviewCard, loanFromImage } from './loans-ui.js';
 import { readImage, releaseOcr } from './ocr.js';
 import { renderCards, cardsOverviewCard } from './cards.js';
+import { initAssets, bindAssetEvents, renderAssets, assetsOverviewCard, resetAssetsUi } from './assets-ui.js';
 import { loanFromRows, txsFromRows } from './parsers/image.js';
 import { classifyAll, categoryLists, EXPENSE_CATS, INCOME_CATS, KINDS, isCounted, UNCATEGORIZED } from './classify.js';
 import { summarize, byMonth, monthsAvailable, byParty, byAccount, savingsReport } from './reports.js';
@@ -140,8 +141,9 @@ function doLock() {
   txs = [];
   session = { results: [], pending: [], reviews: [] };
   partyFilter = null; partyAll = false; partyExpanded = false;
-  for (const id of ['#ovBody', '#txList', '#files', '#history', '#accounts', '#rules', '#cats', '#loansBody', '#cardsBody']) $(id).innerHTML = '';
-  for (const d of ['#loanDialog', '#payDialog', '#txDialog']) if ($(d).open) $(d).close('cancel');
+  for (const id of ['#ovBody', '#txList', '#files', '#history', '#accounts', '#rules', '#cats', '#loansBody', '#cardsBody', '#assetsBody']) $(id).innerHTML = '';
+  resetAssetsUi();
+  for (const d of ['#loanDialog', '#payDialog', '#txDialog', '#assetDialog']) if ($(d).open) $(d).close('cancel');
   releaseOcr();
   delete $('#ovMonth').dataset.init;
   $('#family').value = '';
@@ -176,6 +178,7 @@ function render() {
   if (view === 'overview') renderOverview();
   else if (view === 'tx') renderTx();
   else if (view === 'loans') { renderCards(txs, accLabel); renderLoans(); }
+  else if (view === 'assets') renderAssets();
   else if (view === 'import') renderImport();
   else if (view === 'settings') renderSettings();
 }
@@ -208,7 +211,7 @@ function renderOverview() {
   const month = sel.value;
 
   if (!txs.length) {
-    $('#ovBody').innerHTML = `<div class="card empty">Chưa có dữ liệu. Vào <b>Nhập file</b> để thêm sao kê.</div>${loansOverviewCard()}`;
+    $('#ovBody').innerHTML = `<div class="card empty">Chưa có dữ liệu. Vào <b>Nhập file</b> để thêm sao kê.</div>${assetsOverviewCard()}${loansOverviewCard()}`;
     return;
   }
   const s = summarize(txs, month);
@@ -248,6 +251,7 @@ function renderOverview() {
     ${partyCard(month)}
     ${accountCard(month)}
     ${savingsCard(month)}
+    ${assetsOverviewCard()}
     ${cardsOverviewCard(txs, accLabel)}
     ${loansOverviewCard()}
     <div class="card chart">
@@ -364,6 +368,7 @@ function openTx({ kind = '', cat = '', acc = '', party = null, dir = '' } = {}) 
 
 $('#ovBody').addEventListener('click', async (e) => {
   if (e.target.closest('[data-goloans]')) return go('loans');
+  if (e.target.closest('[data-goassets]')) return go('assets');
   const row = e.target.closest('.bar-row');
   if (row) return openTx({ kind: row.dataset.kind || 'expense', cat: row.dataset.cat });
   if (e.target.closest('[data-uncat]')) return openTx({ kind: 'expense', cat: UNCATEGORIZED });
@@ -981,6 +986,8 @@ $('#wipe').addEventListener('click', async () => {
 
 // =============== Khoản vay ===============
 initLoans({ getTxs: () => txs, toast, confirmBox, refresh });
+initAssets({ getTxs: () => txs, toast, confirmBox, askSecret });
+bindAssetEvents();
 bindLoanEvents((file, loanId) => handleImage(file, { loanId, loanOnly: true }));
 // Enter trong form dài: không đóng hộp thoại (nút đầu là Hủy); trong hộp ghi nhận khoản trả: Lưu.
 $('#loanDialog').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) e.preventDefault(); });

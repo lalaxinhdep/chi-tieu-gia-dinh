@@ -22,6 +22,11 @@ Web app (PWA) quản lý chi tiêu từ file sao kê ngân hàng/ví. File đư�
   - Theo đối tác: chuyển cho ai, nhận từ ai, mua ở đâu, bao nhiêu lần, bao nhiêu tiền. Tên người gửi được tách từ nội dung chuyển khoản.
   - Theo tài khoản của tôi: chi và thu trên từng tài khoản, thẻ.
   - Tiết kiệm: nhập số dư đầu kỳ, app cộng tiền gửi, trừ tiền rút để ra số dư từng tháng.
+- [x] **Tài sản** (`js/assets.js`, `js/assets-ui.js`, `js/parsers/gold.js`, tab "Tài sản")
+  - Tài sản ròng: vàng + bất động sản + tiết kiệm, trừ dư nợ vay và số thẻ tín dụng phải trả.
+  - Vàng: nhập tay, hoặc đọc từ Excel/CSV, hóa đơn PDF, ảnh chụp hóa đơn, rồi soát lại trước khi lưu. Hiện giá vốn trung bình, lãi/lỗ theo giá thị trường nhập tay (lưu lịch sử giá) và biểu đồ giá mua so với giá thị trường. Đơn vị: chỉ, lượng (= 10 chỉ), gam (1 chỉ = 3,75 g).
+  - Bất động sản: giá mua, giá thị trường nhập tay, ghép khoản vay thế chấp, các hợp đồng cho thuê (từ tháng – đến tháng) để tính tiền thuê đã thu và lợi suất.
+  - Xuất báo cáo: file Excel 6 trang (không mã hóa, app hỏi trước khi xuất) hoặc In / Lưu PDF.
 - [x] **Thẻ tín dụng** (`js/cards.js`, tab "Thẻ & vay"): theo sao kê mới nhất của từng thẻ.
   - Hạn thanh toán, số phải trả (dư nợ cuối kỳ), số tối thiểu, tổng phải trả của mọi thẻ.
   - Từng khoản trả góp: món, kỳ thứ mấy, mỗi kỳ bao nhiêu, còn bao nhiêu kỳ và bao nhiêu tiền, trả đến tháng nào.

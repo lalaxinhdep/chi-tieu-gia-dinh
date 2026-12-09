@@ -317,3 +317,50 @@ dialog.xwide { width: min(96vw, 720px); max-height: 92dvh; padding-bottom: 0; }
 /* Cột lưới không được nở theo bảng rộng: bảng tự cuộn ngang trong khung của nó. */
 main, section[data-view] { grid-template-columns: minmax(0, 1fr); }
 .inst-left { font-size: 12px; color: var(--warn); margin: 2px 0; }
+
+/* ---------- Tài sản ---------- */
+.asset-sec { display: grid; gap: 12px; }
+section.asset-sec > .card { margin: 0; }
+.tx.nw td { padding: 7px 4px; }
+.tx.nw tr.total td { border-top: 2px solid var(--line); }
+.gold-chart { margin-top: 12px; }
+.gold-chart h3 { font-size: 14px; margin: 0; }
+.gold-chart select, .price-form input { min-height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; padding: 0 8px; }
+.gold-chart .g-mkt { fill: none; stroke: var(--s-in); stroke-width: 2; }
+.gold-chart .g-mkt-pt { fill: var(--s-in); stroke: var(--card); stroke-width: 2; }
+.gold-chart .g-buy { fill: var(--s-out); stroke: var(--card); stroke-width: 2; }
+.gold-chart .g-avg { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.gold-chart .g-lbl { fill: var(--text); font-size: 11px; }
+.gold-chart .hit { fill: transparent; }
+.legend i.dash { background: none; border-top: 2px dashed var(--muted); height: 0; width: 14px; border-radius: 0; vertical-align: 3px; }
+.price-form { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 0 10px; }
+.price-form .field { margin: 4px 0; }
+.price-form .actions { grid-column: 1 / -1; }
+.price-form input { width: 100%; }
+.price-hist { max-height: 220px; overflow: auto; }
+.gold-review .review-table td:nth-child(2) input + input { margin-top: 4px; }
+.gold-review .review-table select { min-height: 34px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; }
+.gold-review .review-table td.amt input { margin-top: 4px; }
+.rentals { display: grid; gap: 6px; margin: 6px 0; }
+.rent-row { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.5fr auto; gap: 6px; }
+.rent-row input { min-height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; padding: 0 6px; margin: 0; width: 100%; }
+.loan-fields .check.inline { display: flex; margin: 4px 0; color: var(--text); }
+.print-only { display: none; }
+@media (max-width: 560px) {
+  .price-form { grid-template-columns: 1fr 1fr; }
+  .price-form .field:first-child { grid-column: 1 / -1; }
+  .rent-row { grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  .rent-row button { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .tabs button { font-size: 11px; padding: 6px 2px; }
+}
+/* In / lưu PDF báo cáo tài sản */
+@media print {
+  body.print-assets { background: #fff; color: #000; padding: 0; }
+  body.print-assets .top, body.print-assets .tabs, body.print-assets section[data-view]:not([data-view="assets"]), body.print-assets .no-print { display: none !important; }
+  body.print-assets section[data-view="assets"] { display: grid !important; }
+  body.print-assets .print-only { display: block; }
+  body.print-assets .card { break-inside: avoid; border-color: #ccc; }
+  body.print-assets .scroll-table { max-height: none; overflow: visible; }
+}

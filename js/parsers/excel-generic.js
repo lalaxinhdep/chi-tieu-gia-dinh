@@ -32,7 +32,8 @@ function assignRoles(row) {
   return roles;
 }
 
-export async function parseExcel(buf, fileName, askPassword) {
+/** Mở bảng tính (kể cả file có mật khẩu). Trả về { XLSX, wb }. */
+export async function readWorkbook(buf, fileName, askPassword) {
   const XLSX = await import(SHEETJS);
   let bytes = new Uint8Array(buf);
   // File có mật khẩu: hỏi mật khẩu rồi giải mã ngay trên máy (mật khẩu không được lưu).
@@ -53,6 +54,11 @@ export async function parseExcel(buf, fileName, askPassword) {
   const wb = /\.csv$/i.test(fileName)
     ? XLSX.read(new TextDecoder('utf-8').decode(bytes).replace(/^﻿/, ''), { type: 'string', raw: true })
     : XLSX.read(bytes, { type: 'array', cellDates: true });
+  return { XLSX, wb };
+}
+
+export async function parseExcel(buf, fileName, askPassword) {
+  const { XLSX, wb } = await readWorkbook(buf, fileName, askPassword);
   const warnings = [];
 
   for (const sheetName of wb.SheetNames) {

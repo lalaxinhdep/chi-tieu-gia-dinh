@@ -21,6 +21,10 @@ const emptyData = () => ({
   family: [],        // tên chủ tài khoản trong gia đình (chuyển giữa họ = nội bộ)
   categories: { expense: [], income: [] }, // danh mục tự thêm
   savings: { opening: null, asOf: '' },     // số dư tiết kiệm đầu kỳ (tính từ đầu ngày asOf)
+  // Tài sản: gold = các lần mua vàng { id, date, type, qtyChi, priceChi, place, note };
+  // goldPrices = giá thị trường nhập tay theo thời gian { id, type, date, priceChi };
+  // properties = bất động sản { id, name, address, purchaseDate, purchasePrice, marketValue, marketDate, loanIds, rentals, note }.
+  assets: { gold: [], goldPrices: [], properties: [] },
   loans: [],         // khoản vay: { id, ...trường thông tin, payments: [{ id, date, amount, principal, interest, note, txId, applied }] }
 });
 
@@ -233,6 +237,27 @@ export async function removeLoanPayment(loanId, payId) {
   await save();
 }
 
+// ---------- Tài sản ----------
+/** Thêm hoặc sửa một mục trong data.assets[list] (gold | goldPrices | properties). */
+export async function saveAsset(list, item) {
+  if (!item.id) item.id = newId();
+  const arr = data.assets[list];
+  const i = arr.findIndex((x) => x.id === item.id);
+  if (i >= 0) arr[i] = item; else arr.push(item);
+  await save();
+  return item;
+}
+
+export async function addAssets(list, items) {
+  for (const it of items) data.assets[list].push({ ...it, id: newId() });
+  await save();
+}
+
+export async function removeAsset(list, id) {
+  data.assets[list] = data.assets[list].filter((x) => x.id !== id);
+  await save();
+}
+
 // ---------- Backup ----------
 export async function exportBackup() {
   const { iv, ct } = await encryptJSON(key, data);
@@ -270,6 +295,9 @@ export async function mergeData(other) {
   }
   if (data.savings.opening == null && other.savings.opening != null) data.savings = other.savings;
   for (const l of other.loans) if (!data.loans.some((x) => x.id === l.id)) data.loans.push(l);
+  for (const k of ['gold', 'goldPrices', 'properties']) {
+    for (const a of other.assets?.[k] || []) if (!data.assets[k].some((x) => x.id === a.id)) data.assets[k].push(a);
+  }
   await save();
   return { added };
 }

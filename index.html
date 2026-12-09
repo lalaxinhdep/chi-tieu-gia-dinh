@@ -48,6 +48,7 @@
       <button data-go="overview" class="active">📊<span>Tổng quan</span></button>
       <button data-go="tx">📋<span>Giao dịch</span></button>
       <button data-go="loans">🏦<span>Thẻ & vay</span></button>
+      <button data-go="assets">💎<span>Tài sản</span></button>
       <button data-go="import">📥<span>Nhập file</span></button>
       <button data-go="settings">⚙️<span>Cài đặt</span></button>
     </nav>
@@ -92,6 +93,11 @@
       <section data-view="loans" hidden>
         <div id="cardsBody"></div>
         <div id="loansBody"></div>
+      </section>
+
+      <!-- Tài sản -->
+      <section data-view="assets" hidden>
+        <div id="assetsBody"></div>
       </section>
 
       <!-- Nhập file -->
@@ -201,6 +207,22 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Thêm / sửa tài sản (vàng, bất động sản) -->
+  <dialog id="assetDialog" class="xwide">
+    <form method="dialog" autocomplete="off">
+      <h3 id="adTitle"></h3>
+      <div id="adBody" class="loan-fields"></div>
+      <div class="dlg-actions sticky">
+        <button value="cancel" type="submit" class="btn">Hủy</button>
+        <button value="ok" type="submit" class="btn primary">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="goldTypes">
+    <option value="Vàng miếng SJC"></option><option value="Nhẫn tròn trơn 9999"></option><option value="Vàng 24K (9999) trang sức"></option>
+    <option value="Vàng 18K (750)"></option><option value="Vàng 14K (585)"></option><option value="Vàng 10K (416)"></option>
+  </datalist>
 
   <!-- Ghi nhận một lần trả nợ -->
   <dialog id="payDialog" class="wide">
